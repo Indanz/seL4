@@ -21,7 +21,8 @@ block untyped_cap {
     field capIsDevice  1
     field capBlockSize 5
 
-    field_high capPtr 28
+    field_high capPtr 27
+    field capTop      1
     field capType     4
 }
 

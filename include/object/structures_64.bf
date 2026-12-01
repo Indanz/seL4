@@ -18,7 +18,8 @@ block untyped_cap {
     field capBlockSize  6
 
     field capType       5
-    field_ptr capPtr    word_size - 5
+    field capTop        1
+    field_ptr capPtr    word_size - 5 - 1
 }
 
 block endpoint_cap(capEPBadge, capCanGrantReply, capCanGrant, capCanSend,

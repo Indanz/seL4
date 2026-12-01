@@ -304,3 +304,27 @@ exception_t invokeUntyped_Retype(cte_t *srcSlot,
 
     return EXCEPTION_NONE;
 }
+
+/* Transfer top bit to children if necessary: */
+void untyped_finalise(cte_t *slot)
+{
+    cte_t *child1, *child2;
+
+    if (!cap_untyped_cap_get_capTop(slot->cap) || !isFinalCapability(slot)) {
+        return;
+    }
+    child1 = CTE_PTR(mdb_node_get_mdbNext(slot->cteMDBNode));
+    if (!child1 || cap_get_capType(child1->cap) != cap_untyped_cap) {
+        return;
+    }
+    child2 = CTE_PTR(mdb_node_get_mdbNext(child1->cteMDBNode));
+    if (!child2 || cap_get_capType(child2->cap) != cap_untyped_cap) {
+        return;
+    }
+    if (!isMDBParentOf(slot, child2)) {
+        return;
+    }
+    /* UT was split in two, set top bit for both children: */
+    cap_untyped_cap_ptr_set_capTop(&child1->cap, true);
+    cap_untyped_cap_ptr_set_capTop(&child2->cap, true);
+}

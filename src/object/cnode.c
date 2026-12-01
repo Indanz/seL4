@@ -619,6 +619,9 @@ static finaliseSlot_ret_t finaliseSlot(cte_t *slot, bool_t immediate)
     exception_t status;
     finaliseSlot_ret_t ret;
 
+    if (cap_get_capType(slot->cap) == cap_untyped_cap) {
+        untyped_finalise(slot);
+    }
     while (cap_get_capType(slot->cap) != cap_null_cap) {
         final = isFinalCapability(slot);
         fc_ret = finaliseCap(slot->cap, final, false);
